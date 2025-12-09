@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controllers.ChatController" style="-fx-background-color: #0a0a0a;">
+    
+    <!-- MENU BAR -->
+    <top>
+        <VBox>
+            <MenuBar style="-fx-background-color: #000000; -fx-border-color: #FFD700; -fx-border-width: 0 0 1 0;">
+                <!-- File Menu -->
+                <Menu text="File" style="-fx-text-fill: #FFD700; -fx-font-size: 12px;">
+                    <MenuItem text="Refresh (Ctrl+R)" fx:id="menuRefresh" style="-fx-text-fill: #FFFFFF;"/>
+                    <SeparatorMenuItem/>
+                    <MenuItem text="Logout (Ctrl+Q)" fx:id="menuLogout" style="-fx-text-fill: #FFFFFF;"/>
+                </Menu>
+                
+                <!-- View Menu -->
+                <Menu text="View" style="-fx-text-fill: #FFD700; -fx-font-size: 12px;">
+                    <MenuItem text="Clear Messages (Ctrl+Shift+D)" fx:id="menuClearMessages" style="-fx-text-fill: #FFFFFF;"/>
+                </Menu>
+                
+                <!-- Help Menu -->
+                <Menu text="Help" style="-fx-text-fill: #FFD700; -fx-font-size: 12px;">
+                    <MenuItem text="How to Use (Ctrl+H)" fx:id="menuHowToUse" style="-fx-text-fill: #FFFFFF;"/>
+                    <MenuItem text="Shortcuts (Ctrl+/)" fx:id="menuShortcuts" style="-fx-text-fill: #FFFFFF;"/>
+                    <SeparatorMenuItem/>
+                    <MenuItem text="About RealDvest" fx:id="menuAbout" style="-fx-text-fill: #FFFFFF;"/>
+                </Menu>
+            </MenuBar>
+            
+            <!-- HEADER BAR -->
+            <HBox spacing="15" alignment="CENTER_LEFT" prefHeight="60" style="-fx-background-color: #000000; -fx-border-color: #FFD700; -fx-border-width: 0 0 2 0;">
+                <padding><Insets top="10" right="15" bottom="10" left="15"/></padding>
+                
+                <Label text="RealDvest Chat" style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #FFD700;" HBox.hgrow="ALWAYS"/>
+                <Separator orientation="VERTICAL"/>
+                <Label fx:id="userLabel" text="You: (unknown)" style="-fx-font-size: 13px; -fx-text-fill: #FFFFFF;"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button fx:id="refreshBtn" text="🔄" style="-fx-font-size: 14px; -fx-padding: 8px 12px; -fx-background-color: #FFD700; -fx-text-fill: #000000; -fx-border-radius: 4; -fx-background-radius: 4;"/>
+                <Button fx:id="logoutBtn" text="Logout" style="-fx-font-size: 12px; -fx-padding: 8px 16px; -fx-background-color: #CC0000; -fx-text-fill: white; -fx-border-radius: 4; -fx-background-radius: 4;"/>
+            </HBox>
+        </VBox>
+    </top>
+    
+    <!-- CENTER - MAIN CHAT AREA WITH SIDEBAR -->
+    <center>
+        <HBox spacing="10" style="-fx-background-color: #0a0a0a;" HBox.hgrow="ALWAYS">
+            <padding><Insets top="10" right="10" bottom="10" left="10"/></padding>
+            
+            <!-- LEFT SIDEBAR - ROOMS LIST AND MANAGEMENT -->
+            <ScrollPane style="-fx-background-color: #1a1a1a; -fx-padding: 0;" minWidth="250" prefWidth="320" maxWidth="400">
+                <VBox spacing="15" style="-fx-background-color: #1a1a1a; -fx-border-color: #FFD700; -fx-border-width: 0 1 0 0;" VBox.vgrow="ALWAYS">
+                    <padding><Insets top="15" right="15" bottom="15" left="15"/></padding>
+                    
+                    <!-- My Rooms Section -->
+                    <VBox spacing="8">
+                        <Label text="MY ROOMS" style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #FFD700;"/>
+                        <HBox spacing="8">
+                            <ListView fx:id="roomsListView" HBox.hgrow="ALWAYS" prefHeight="120" style="-fx-control-inner-background: #0a0a0a; -fx-border-color: #FFD700; -fx-border-width: 1; -fx-text-fill: #FFFFFF;"/>
+                            <Button fx:id="copyCodeBtn" text="📋" style="-fx-font-size: 14px; -fx-padding: 8px 12px; -fx-background-color: #FFD700; -fx-text-fill: #000000; -fx-min-width: 50;"/>
+                        </HBox>
+                    </VBox>
+                    
+                    <!-- Created Rooms Section -->
+                    <VBox spacing="8">
+                        <Label text="CREATED BY ME" style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #FFD700;"/>
+                        <HBox spacing="8">
+                            <ListView fx:id="createdRoomsListView" HBox.hgrow="ALWAYS" prefHeight="120" style="-fx-control-inner-background: #0a0a0a; -fx-border-color: #FFD700; -fx-border-width: 1; -fx-text-fill: #FFFFFF;"/>
+                            <Button fx:id="deleteRoomBtn" text="🗑️" style="-fx-font-size: 14px; -fx-padding: 8px 12px; -fx-background-color: #CC0000; -fx-text-fill: white; -fx-min-width: 50;"/>
+                        </HBox>
+                    </VBox>
+                    
+                    <Separator style="-fx-border-color: #FFD700;"/>
+                    
+                    <!-- Create Room Section -->
+                    <VBox spacing="8" style="-fx-border-color: #FFD700; -fx-border-width: 1; -fx-padding: 10; -fx-background-color: #000000; -fx-border-radius: 6;">
+                        <Label text="CREATE ROOM" style="-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #FFD700;"/>
+                        <TextField fx:id="roomNameField" promptText="Room name..." style="-fx-font-size: 12px; -fx-padding: 8px; -fx-background-color: #1a1a1a; -fx-text-fill: #FFFFFF; -fx-border-color: #FFD700; -fx-border-width: 1; -fx-prompt-text-fill: #666666; -fx-control-inner-background: #1a1a1a;"/>
+                        <Button fx:id="createRoomBtn" text="Create" style="-fx-font-size: 11px; -fx-padding: 8px; -fx-background-color: #FFD700; -fx-text-fill: #000000; -fx-font-weight: bold;" maxWidth="Infinity"/>
+                    </VBox>
+                    
+                    <!-- Join Room Section -->
+                    <VBox spacing="8" style="-fx-border-color: #FFD700; -fx-border-width: 1; -fx-padding: 10; -fx-background-color: #000000; -fx-border-radius: 6;">
+                        <Label text="JOIN ROOM" style="-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #FFD700;"/>
+                        <TextField fx:id="inviteCodeField" promptText="Invite code..." style="-fx-font-size: 12px; -fx-padding: 8px; -fx-background-color: #1a1a1a; -fx-text-fill: #FFFFFF; -fx-border-color: #FFD700; -fx-border-width: 1; -fx-prompt-text-fill: #666666; -fx-control-inner-background: #1a1a1a;"/>
+                        <Button fx:id="joinRoomBtn" text="Join" style="-fx-font-size: 11px; -fx-padding: 8px; -fx-background-color: #FFD700; -fx-text-fill: #000000; -fx-font-weight: bold;" maxWidth="Infinity"/>
+                    </VBox>
+                    
+                    <Region VBox.vgrow="ALWAYS"/>
+                </VBox>
+            </ScrollPane>
+            
+            <!-- RIGHT AREA - MESSAGES -->
+            <VBox spacing="10" HBox.hgrow="ALWAYS">
+                <!-- Current Room Label -->
+                <HBox style="-fx-background-color: #1a1a1a; -fx-padding: 10; -fx-border-color: #FFD700; -fx-border-width: 0 0 1 0; -fx-border-radius: 6;">
+                    <Label fx:id="currentRoomLabel" text="Room: None" style="-fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: #FFD700;"/>
+                </HBox>
+                
+                <!-- Messages ListView -->
+                <ListView fx:id="messagesListView" VBox.vgrow="ALWAYS" style="-fx-control-inner-background: #0a0a0a; -fx-padding: 15; -fx-border-color: #FFD700; -fx-border-width: 1; -fx-text-fill: #FFFFFF; -fx-border-radius: 6;"/>
+                
+                <!-- Message Input -->
+                <VBox style="-fx-background-color: #1a1a1a; -fx-border-color: #FFD700; -fx-border-width: 1; -fx-border-radius: 6;">
+                    <padding><Insets top="15" right="15" bottom="15" left="15"/></padding>
+                    
+                    <HBox spacing="12" alignment="CENTER_LEFT">
+                        <TextField fx:id="messageField" HBox.hgrow="ALWAYS" promptText="Type a message..." style="-fx-font-size: 14px; -fx-padding: 12px; -fx-border-color: #FFD700; -fx-border-width: 1; -fx-border-radius: 24; -fx-background-radius: 24; -fx-background-color: #0a0a0a; -fx-text-fill: #FFFFFF; -fx-prompt-text-fill: #666666; -fx-control-inner-background: #0a0a0a;"/>
+                        <Button fx:id="sendBtn" text="Send" style="-fx-font-size: 13px; -fx-font-weight: bold; -fx-padding: 10px 24px; -fx-background-color: #CC0000; -fx-text-fill: white; -fx-border-radius: 20; -fx-background-radius: 20;"/>
+                    </HBox>
+                </VBox>
+            </VBox>
+        </HBox>
+    </center>
+</BorderPane>

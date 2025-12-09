@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controllers.RegisterController">
+    <style>
+        .root {
+            -fx-background-color: #0a0a0a;
+        }
+    </style>
+    
+    <!-- LEFT SIDE - BRANDING -->
+    <left>
+        <VBox spacing="20" alignment="CENTER" prefWidth="400" style="-fx-background-color: #000000;">
+            <padding><Insets top="40" right="40" bottom="40" left="40"/></padding>
+            <Label text="RealDvest" style="-fx-font-size: 48px; -fx-font-weight: bold; -fx-text-fill: #FFD700;"/>
+            <Label text="Chat App" style="-fx-font-size: 24px; -fx-text-fill: #FFFFFF;"/>
+            <Separator style="-fx-border-color: #FFD700;"/>
+            <Label text="Join our community" style="-fx-font-size: 16px; -fx-text-fill: #CCCCCC;" wrapText="true"/>
+            <Region VBox.vgrow="ALWAYS"/>
+            <Label text="Enterprise Messaging" style="-fx-font-size: 14px; -fx-text-fill: #FFD700;"/>
+        </VBox>
+    </left>
+    
+    <!-- RIGHT SIDE - REGISTER FORM -->
+    <center>
+        <VBox spacing="20" alignment="TOP_CENTER" prefWidth="400" style="-fx-background-color: #1a1a1a;">
+            <padding><Insets top="60" right="60" bottom="60" left="60"/></padding>
+            
+            <Label text="Create Account" style="-fx-font-size: 32px; -fx-font-weight: bold; -fx-text-fill: #FFD700;"/>
+            <Label text="Join RealDvest Chat" style="-fx-font-size: 14px; -fx-text-fill: #AAAAAA;"/>
+            
+            <Region VBox.vgrow="SOMETIMES" maxHeight="20"/>
+            
+            <!-- Email Field -->
+            <VBox spacing="8">
+                <Label text="Email Address" style="-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #FFD700;"/>
+                <TextField fx:id="emailField" promptText="name@example.com" style="-fx-font-size: 14px; -fx-padding: 12px; -fx-border-color: #FFD700; -fx-border-width: 1; -fx-border-radius: 6; -fx-background-color: #0a0a0a; -fx-text-fill: #FFFFFF; -fx-prompt-text-fill: #666666; -fx-control-inner-background: #0a0a0a;"/>
+            </VBox>
+            
+            <!-- Password Field -->
+            <VBox spacing="8">
+                <Label text="Password" style="-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #FFD700;"/>
+                <PasswordField fx:id="passwordField" promptText="••••••••" style="-fx-font-size: 14px; -fx-padding: 12px; -fx-border-color: #FFD700; -fx-border-width: 1; -fx-border-radius: 6; -fx-background-color: #0a0a0a; -fx-text-fill: #FFFFFF; -fx-prompt-text-fill: #666666; -fx-control-inner-background: #0a0a0a;"/>
+            </VBox>
+            
+            <!-- Confirm Password Field -->
+            <VBox spacing="8">
+                <Label text="Confirm Password" style="-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #FFD700;"/>
+                <PasswordField fx:id="passwordConfirmField" promptText="••••••••" style="-fx-font-size: 14px; -fx-padding: 12px; -fx-border-color: #FFD700; -fx-border-width: 1; -fx-border-radius: 6; -fx-background-color: #0a0a0a; -fx-text-fill: #FFFFFF; -fx-prompt-text-fill: #666666; -fx-control-inner-background: #0a0a0a;"/>
+            </VBox>
+            
+            <!-- Register Button -->
+            <Button fx:id="registerBtn" text="Create Account" style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-padding: 14px; -fx-background-color: #CC0000; -fx-text-fill: white; -fx-border-radius: 6; -fx-background-radius: 6;" onMouseClicked="#onRegisterClicked" maxWidth="Infinity"/>
+            
+            <!-- Status Label -->
+            <Label fx:id="statusLabel" text="" style="-fx-font-size: 12px; -fx-text-fill: #FF6666;" wrapText="true"/>
+            
+            <Region VBox.vgrow="ALWAYS"/>
+            
+            <!-- Login Link -->
+            <HBox spacing="5" alignment="CENTER">
+                <Label text="Already have an account?" style="-fx-font-size: 13px; -fx-text-fill: #AAAAAA;"/>
+                <Hyperlink fx:id="toLoginLink" text="Sign in" style="-fx-font-size: 13px; -fx-text-fill: #FFD700;"/>
+            </HBox>
+        </VBox>
+    </center>
+</BorderPane>
